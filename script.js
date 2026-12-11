@@ -497,8 +497,8 @@
     const bar = y => SH_('rect', 9, y, 12, k1, { h: 1.1 });                           // pequeña línea de color sobre cada título
     const src = (pg, i) => ({ src: ((X.fotos || {})[pg] || [])[i] || '' });           // foto i de la página pg (de BOOKLETS)
     const FOTO = {
-      una: pg => ({ items: [F_(12, 10, 76, 4 / 3, 0, k1, { frame: 1, ...src(pg, 0) }), TP_(38, 7, 22, -2, 'w'), NT_(12, 80, 'Anotación…', 3.6, k2, -2),
-        DO_('line', 12, 88, 26, -2, k1), ST_(64, 82, 'Concepto', 'pill', 'k', -3)] }),
+      una: pg => ({ items: [F_(12, 10, 76, 4 / 3, 0, k1, { frame: 1, ...src(pg, 0) }), TP_(38, 7, 22, -2, 'w'),
+        DO_('line', 12, 88, 26, -2, k1)] }),
       dosA: pg => ({ items: [F_(8, 10, 46, 3 / 4, -2, k1, { frame: 1, ...src(pg, 0) }), F_(50, 40, 42, 1, 3, k2, { cut: 1, ...src(pg, 1) }),
         TP_(22, 7, 15, 3, tp), TP_(62, 37, 13, -10, 'w'), SH_(b, 60, 10, 24, sf)] }),
       dosB: pg => ({ items: [F_(9, 10, 50, 4 / 3, -2, k1, { frame: 1, ...src(pg, 0) }), F_(46, 47, 46, 4 / 3, 3, k2, { frame: 1, ...src(pg, 1) }),
