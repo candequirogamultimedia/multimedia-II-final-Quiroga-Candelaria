@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multimedia II — Un archivo personal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Textos discretos -->
+<div class="hud tl"><i class="dot m"></i><i class="dot c"></i><i class="dot a"></i><span>MULTIMEDIA II</span></div>
+<div class="hud tr">UN ARCHIVO PERSONAL</div>
+<div class="hud bl">EXPLORÁ / ACERCATE A LOS OBJETOS</div>
+
+<!-- Controles de zoom -->
+<div id="zoom">
+  <button data-z="in" aria-label="Acercar">+</button>
+  <button data-z="out" aria-label="Alejar">−</button>
+  <button data-z="home" aria-label="Vista completa">⌂</button>
+</div>
+
+<!-- Pestaña descriptiva (se completa desde CONTENT en el JS) -->
+<aside id="panel" aria-live="polite">
+  <button id="panelClose" aria-label="Cerrar">×</button>
+  <p id="pTag"></p>
+  <h2 id="pTitle"></h2>
+  <div id="pMedia"></div>
+  <p id="pText"></p>
+</aside>
+
+<div id="viewport">
+  <div id="world">
+    <div id="stage">
+      <!-- Tablones horizontales: --x, --y (arista superior), --w (largo) -->
+      <div class="board h" style="--x:240;--y:250;--w:720"></div>
+      <div class="board h" style="--x:240;--y:520;--w:720"></div>
+      <div class="board h" style="--x:240;--y:650;--w:720"></div>
+      <div class="board h" style="--x:20;--y:200;--w:240"></div>
+      <div class="board h" style="--x:20;--y:400;--w:240"></div>
+      <div class="board h" style="--x:760;--y:150;--w:200"></div>
+      <div class="board h" style="--x:940;--y:300;--w:240"></div>
+      <div class="board h" style="--x:940;--y:470;--w:240"></div>
+      <!-- Tablones verticales: --h = alto -->
+      <div class="board v" style="--x:240;--y:200;--h:470"></div>
+      <div class="board v" style="--x:940;--y:150;--h:520"></div>
+      <div class="board v" style="--x:600;--y:540;--h:110"></div>
+      <div class="board v" style="--x:20;--y:200;--h:220"></div>
+      <div class="board v" style="--x:1160;--y:300;--h:190"></div>
+      <div class="board v" style="--x:760;--y:150;--h:100"></div>
+      <!-- Los objetos se insertan acá desde script.js (lista OBJECTS) -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOTOTECA: se abre con doble clic en la cámara. Las fotos se generan desde FOTOS en script.js ===== -->
+<section id="foto" aria-hidden="true" aria-label="Fototeca">
+  <div class="scene"><div id="rail" class="rail"></div></div>
+  <button id="fBack" class="fbtn fback" type="button">← Estantería</button>
+  <div class="fhud ftr">FOTOTECA · REGISTROS DEL PROCESO</div>
+  <div id="fHint" class="fhud fbl"></div>
+  <div id="fCap" class="fcap"></div>
+  <div class="fnav">
+    <button id="fPrev" class="fbtn" type="button" aria-label="Foto anterior">‹</button>
+    <span id="fCount">01 / 01</span>
+    <button id="fNext" class="fbtn" type="button" aria-label="Foto siguiente">›</button>
+  </div>
+</section>
+
+<!-- ===== ÁLBUM DE REFERENCIAS: se abre con doble clic en el álbum. El libro se arma desde script.js ===== -->
+<section id="book" aria-hidden="true" aria-label="Álbum de referencias">
+  <div class="bscene"><div id="bk" class="bkr"></div></div>
+  <button id="bBack" class="fbtn fback" type="button" data-close>← Estantería</button>
+  <div class="fhud bttl">ÁLBUM DE REFERENCIAS</div>
+  <div class="bnav">
+    <div id="bHint" class="bhint">HAZ CLIC EN EL LIBRO PARA ABRIRLO</div>
+    <div class="brow">
+      <button id="bPrev" class="fbtn" type="button" aria-label="Página anterior">‹</button>
+      <div id="bInd" class="bind"></div>
+      <button id="bNext" class="fbtn" type="button" aria-label="Página siguiente">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CD: se abre con doble clic en cada CD. Reproductor + booklet (se arman desde script.js) ===== -->
+<section id="cdsec" aria-hidden="true" aria-label="CD">
+  <div id="cdecor" class="cdecor"></div>
+  <div class="cscene"><div id="cdp" class="cdp"></div></div>
+  <div id="cbscene" class="cscene cb"></div>
+  <button id="cBack" class="fbtn fback" type="button" data-close>← Estantería</button>
+  <div id="cTtl" class="fhud bttl"></div>
+  <!-- Acceso al proyecto completo: el destino de cada CD se configura en PROYECTOS (script.js) -->
+  <button id="cGo" class="cgo" type="button"><span>EXPLORAR PROYECTO ↗</span><small>ENLACE PRÓXIMAMENTE</small></button>
+  <div id="cCtl" class="cctl">
+    <button id="cPlay" class="cbtn" type="button">▶ PLAY</button>
+    <button id="cPause" class="cbtn" type="button">❚❚ PAUSE</button>
+    <button id="cStop" class="cbtn" type="button">■ STOP</button>
+    <span class="cst"><i></i><b id="cSt">EN PAUSA</b></span>
+  </div>
+  <div id="cNav" class="bnav">
+    <div id="cHint" class="bhint"></div>
+    <div class="brow">
+      <button id="cPrev" class="fbtn" type="button" aria-label="Página anterior">‹</button>
+      <div id="cInd" class="bind"></div>
+      <button id="cNext" class="fbtn" type="button" aria-label="Página siguiente">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESTUDIO DE SONIDO: se abre con doble clic en los auriculares. La lógica está en la parte 2 del JavaScript ===== -->
+<section id="studio" aria-hidden="true" aria-label="Estudio de sonido">
+  <div class="sdecor"></div>
+  <div class="sscene">
+    <div id="sdesk">
+      <div class="scon">
+
+        <!-- Cable de los auriculares (desde la entrada de la consola) -->
+        <svg class="scab" viewBox="0 0 900 540" fill="none" aria-hidden="true">
+          <path d="M692 350C692 430 720 462 752 462" stroke="#171717" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <i class="sjack" style="left:681px;top:338px"></i>
+
+        <!-- Ranuras para los cassettes -->
+        <div class="sslot" data-s="0" style="left:30px;top:36px"><span class="sslot-l">DECK A</span><i class="sslot-g"></i><div class="sins"></div></div>
+        <div class="sslot" data-s="1" style="left:30px;top:132px"><span class="sslot-l">DECK B</span><i class="sslot-g"></i><div class="sins"></div></div>
+
+        <!-- Perillas -->
+        <div class="sctl" style="left:30px;top:268px"><div class="sknob" data-k="vol" tabindex="0" role="slider" aria-label="Volumen"><i></i></div><span class="slb">VOLUMEN</span></div>
+        <div class="sctl" style="left:96px;top:268px"><div class="sknob" data-k="tone" tabindex="0" role="slider" aria-label="Filtro"><i></i></div><span class="slb">FILTRO</span></div>
+        <div class="sctl" style="left:162px;top:268px"><div class="sknob" data-k="fx" tabindex="0" role="slider" aria-label="Intensidad"><i></i></div><span class="slb">INTENSIDAD</span></div>
+
+        <!-- Pantalla principal -->
+        <div class="sscr">
+          <canvas id="sCv" width="800" height="460"></canvas>
+          <div class="sinfo">
+            <small id="sTag">ESTUDIO DE SONIDO</small>
+            <strong id="sName">Sin cassette</strong>
+            <p id="sDesc">Arrastrá un cassette a una ranura.</p>
+          </div>
+          <div class="slv"><i id="sL"></i><i id="sR"></i></div>
+          <div class="sfoot"><b id="sSt">EN PAUSA</b></div>
+        </div>
+
+        <!-- Deslizadores -->
+        <div class="sctl" style="left:300px;top:290px"><div class="sfd" data-c="0" style="--fc:var(--m)"><b></b></div><span class="slb">CH 1</span></div>
+        <div class="sctl" style="left:380px;top:290px"><div class="sfd" data-c="1" style="--fc:var(--c)"><b></b></div><span class="slb">CH 2</span></div>
+        <div class="sctl" style="left:460px;top:290px"><div class="sfd" data-c="2" style="--fc:var(--a)"><b></b></div><span class="slb">CH 3</span></div>
+        <div class="sctl" style="left:540px;top:290px"><div class="sfd" data-c="3" style="--fc:var(--k)"><b></b></div><span class="slb">CH 4</span></div>
+
+        <!-- Pantalla secundaria -->
+        <div class="sscr2">
+          <canvas id="sCv2" width="380" height="220"></canvas>
+          <span id="sSt2">A — · B —</span>
+        </div>
+
+        <!-- Botones -->
+        <button id="sPlay" class="sbt" type="button" style="left:680px;top:170px;width:90px">PLAY</button>
+        <button id="sMute" class="sbt" type="button" style="left:780px;top:170px;width:90px">MUTE</button>
+        <button id="sRst" class="sbt" type="button" style="left:680px;top:216px;width:190px">REINICIAR</button>
+        <button class="sbt sch on" type="button" data-c="0" style="left:680px;top:262px;width:40px">1</button>
+        <button class="sbt sch on" type="button" data-c="1" style="left:730px;top:262px;width:40px">2</button>
+        <button class="sbt sch on" type="button" data-c="2" style="left:780px;top:262px;width:40px">3</button>
+        <button class="sbt sch on" type="button" data-c="3" style="left:830px;top:262px;width:40px">4</button>
+
+        <!-- Auriculares apoyados sobre la consola -->
+        <div class="shp" id="sHp"><i class="band"></i><i class="cup l"></i><i class="cup r"></i></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bandeja lateral con los cinco cassettes (los crea el JS) -->
+  <div id="sTray" class="stray"><span class="strt">CASSETTES</span></div>
+
+  <!-- Tablero de combinaciones: un juego conectado a las dos ranuras de la consola. Se arma desde RETOS (parte 2 del JavaScript) -->
+  <div id="gBoard" class="gboard" aria-label="Tablero de combinaciones">
+    <div class="gb" id="gb">
+      <div class="gb-hd">
+        <div class="gb-tt"><b>COMBINACIONES</b><span>¿QUÉ DOS HERRAMIENTAS SE USARON EN CADA TP?</span></div>
+        <div class="gb-cnt"><span id="gLeds" class="gb-leds"></span><b id="gCnt">0 / 5</b></div>
+      </div>
+      <div id="gBlocks" class="gb-blks"></div>
+      <div id="gMsg" class="gb-msg" aria-live="polite"><i></i><span>INSERTÁ DOS CASSETTES EN LA CONSOLA</span></div>
+    </div>
+  </div>
+
+  <button id="sBack" class="fbtn fback" type="button" data-close>← Estantería</button>
+  <div class="fhud bttl">ESTUDIO DE SONIDO</div>
+  <div id="sHint" class="fhud sbl">ARRASTRÁ UN CASSETTE A UNA RANURA</div>
+</section>
+
+<!-- ===== BLOC DE NOTAS: se abre con doble clic en el bloc. Es un cuaderno de espiral que se hojea.
+     El contenido (título, foto y reflexión) se completa desde NOTA en script.js ===== -->
+<section id="note" aria-hidden="true" aria-label="Bloc de notas">
+  <div class="bscene"><div id="nbk" class="bkr"></div></div>
+  <button id="nBack" class="fbtn fback" type="button" data-close>← Estantería</button>
+  <div class="fhud bttl">BLOC DE NOTAS</div>
+  <div class="bnav">
+    <div id="nHint" class="bhint">HAZ CLIC EN EL BLOC PARA ABRIRLO</div>
+    <div class="brow">
+      <button id="nPrev" class="fbtn" type="button" aria-label="Página anterior">‹</button>
+      <div id="nInd" class="bind"></div>
+      <button id="nNext" class="fbtn" type="button" aria-label="Página siguiente">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FICHA DE CADA CASSETTE: se abre con doble clic en un cassette de la estantería.
+     La hojita (logo, nombre y textos) se completa desde FICHAS en script.js ===== -->
+<section id="tapesec" aria-hidden="true" aria-label="Ficha del cassette">
+  <div class="tsc">
+    <div id="tStage" class="tstage">
+      <i class="tunder u1" aria-hidden="true"></i><i class="tunder u2" aria-hidden="true"></i>
+      <article id="tSheet" class="tsheet">
+        <i class="ttape" aria-hidden="true"></i>
+        <div class="tspine" aria-hidden="true"><span id="tSpine"></span></div>
+        <div class="tdots" aria-hidden="true"><i class="dot m"></i><i class="dot c"></i><i class="dot a"></i></div>
+        <header class="thd">
+          <div id="tLogo" class="tlogo"></div>
+          <div class="tname">
+            <small id="tNum"></small>
+            <h2 id="tName"></h2>
+            <i id="tBar" class="tbar"></i>
+          </div>
+        </header>
+        <div class="tbody">
+          <p class="tlbl">QUÉ ES</p>
+          <p id="tQue" class="ttxt"></p>
+          <p class="tlbl">CÓMO LA USÉ</p>
+          <p id="tUso" class="ttxt"></p>
+          <p class="tlbl">EN MIS PROYECTOS</p>
+          <div id="tTps" class="ttps"></div>
+        </div>
+      </article>
+      <div id="tCase" class="tcase" aria-hidden="true"></div>
+    </div>
+  </div>
+  <button id="tBack" class="fbtn fback" type="button" data-close>← Estantería</button>
+  <div id="tTtl" class="fhud bttl"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
